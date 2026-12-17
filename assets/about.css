@@ -1,0 +1,24 @@
+/* About page — page-scoped styles. Builds on base.css tokens and parts.STYLE (.cards, .card).
+   Text-led: no portrait, logos, dates or icons. Prefixed .ab- so it cannot affect other pages. */
+.ab-page .sec.ab-sec{margin-top:0;padding-top:56px;margin-bottom:0;border-top:1px solid var(--bd)}
+.ab-page .sec.ab-sec+.sec.ab-sec{margin-top:56px}
+.ab-hero{padding-bottom:56px;margin-bottom:56px}
+.ab-hero h1{max-width:820px}
+.ab-hero p{max-width:720px}
+.ab-back{display:inline-block;font-family:GeistMono;font-size:12px;letter-spacing:.04em;color:var(--mut);text-decoration:none;padding:4px 0}
+.ab-back:hover{color:var(--fg)}
+.ab-link{display:inline-block;margin-top:14px;font-size:15px;color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(125,211,168,.35);padding-bottom:1px}
+.ab-link:hover{border-bottom-color:var(--acc)}
+.ab-page a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.ab-cards .card{padding:20px 22px}
+.ab-cards .card h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.ab-cards .card p{font-size:14.5px}
+.ab-rows{list-style:none;margin:20px 0 0}
+.ab-rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:20px 0;border-top:1px solid var(--bd)}
+.ab-rows li:first-child{border-top:0;padding-top:4px}
+.ab-rows h3{margin:0;font-size:17px;font-weight:600}
+.ab-role{display:block;font-size:15px;color:var(--fg);margin-bottom:4px}
+.ab-rows p{font-size:14.5px;color:var(--mut);margin:0;line-height:1.6}
+.ab-contact{display:flex;gap:20px;flex-wrap:wrap}
+.ab-foot{margin-top:80px;padding-top:24px;border-top:1px solid var(--bd)}
+@media (max-width:820px){.ab-rows li{grid-template-columns:1fr;gap:6px}.ab-page .sec.ab-sec{padding-top:44px}.ab-page .sec.ab-sec+.sec.ab-sec{margin-top:44px}}

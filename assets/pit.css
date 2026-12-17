@@ -1,0 +1,53 @@
+/* Point-in-Time Data Management — page-scoped styles. Builds on base.css tokens, parts.STYLE (.st status
+   chips, .cards, .take) and the agentic.css viewer. Prefixed .pit- so it cannot affect other pages.
+   The product screens stay in their original light theme inside the dark page. */
+.pit-page .sec.pit-sec{margin-top:var(--sp-support)}
+.pit-back{display:inline-block;font-family:GeistMono;font-size:12px;letter-spacing:.04em;color:var(--mut);text-decoration:none;padding:4px 0}
+.pit-back:hover{color:var(--fg)}
+.pit-page a:focus-visible,.pit-page button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.pit-page figure.pit-fig{margin:var(--sp-fig) 0 8px}
+.pit-page figcaption.pit-cap{order:1;margin:var(--sp-cap) 0 0;font-size:13.5px}
+.pit-page .aw-vw.pit-light{background:#fff;border-color:#3f3f46}
+
+/* release status */
+.pit-release{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 4px}
+.pit-release>div{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pit-release b{font-size:16px;font-weight:600}
+.pit-release span:last-child{font-size:14px;color:var(--mut);line-height:1.5}
+.pit-status-tag{margin:10px 0 -2px}
+
+/* wide screenshot: scrolls on small screens instead of shrinking labels */
+.pit-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.pit-shot{position:relative}
+.pit-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#052e1c;font:700 12px GeistMono;box-shadow:0 0 0 3px rgba(9,9,11,.85);pointer-events:none;z-index:2}
+.pit-pin.s{position:static;transform:none;flex:none;box-shadow:none}
+.pit-legend{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:16px 0 0;order:1}
+.pit-legend li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#d4d4d8}
+.pit-pair .pit-fig{margin-top:18px}
+.pit-pair .lb-btn img{aspect-ratio:auto}
+
+/* publishing stepper */
+.pit-stepper{margin-top:26px;border:1px solid var(--bd);border-radius:14px;background:var(--card);padding:18px}
+.pit-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pit-step{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--bd2);border-radius:9px;padding:10px 12px;font-size:13.5px;line-height:1.35;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.pit-step span{font:500 11px GeistMono;color:var(--dim)}
+.pit-step:hover{color:var(--fg)}
+.pit-step[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);color:var(--fg)}
+.pit-step[aria-pressed=true] span{color:var(--acc)}
+.pit-step:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pit-desc{margin:16px 0 12px;font-size:15px;min-height:26px}
+.pit-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
+.pit-ctrl button{all:unset;cursor:pointer;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--bd2);background:var(--card2);color:var(--fg);font:500 13px Geist}
+.pit-ctrl button:disabled{opacity:.4;cursor:default}
+.pit-ctrl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.pit-foot{margin-top:96px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+
+@media (max-width:820px){
+ 
+ .pit-release,.pit-legend{grid-template-columns:1fr}
+ .pit-steps{grid-template-columns:1fr 1fr}
+ .pit-wide .pit-shot,.pit-wide>.lb-btn{min-width:900px}
+ .pit-stepper{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.pit-page *{transition:none!important}}

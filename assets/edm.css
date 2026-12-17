@@ -1,0 +1,12 @@
+/* Enterprise Data Ecosystem Map — page-scoped styles. Builds on base.css tokens and the agentic.css
+   viewer (.aw-vw, .aw-metastrip). Prefixed .edm- so it cannot affect other pages. */
+.edm-page .sec.edm-sec{margin-top:var(--sp-support)}
+.edm-back{display:inline-block;font-family:GeistMono;font-size:12px;letter-spacing:.04em;color:var(--mut);text-decoration:none;padding:4px 0}
+.edm-back:hover{color:var(--fg)}
+.edm-page a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.edm-page .aw-metastrip .v{font-size:16px;font-weight:500}
+.edm-page figure.edm-fig{margin:var(--sp-fig) 0 8px}
+.edm-page figcaption.edm-cap{order:1;margin:var(--sp-cap) 0 0;font-size:13.5px}
+.edm-page .stages{margin:20px 0 24px}
+.edm-foot{margin-top:96px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+

@@ -1,0 +1,27 @@
+/* Data Pipeline Orchestration — page-scoped styles. Builds on base.css tokens, parts.STYLE (.cards, .take),
+   the agentic.css viewer and lightbox.py. Prefixed .dfr- so it cannot affect other pages. */
+.dfr-page .sec.dfr-sec{margin-top:var(--sp-support)}
+.dfr-back{display:inline-block;font-family:GeistMono;font-size:12px;letter-spacing:.04em;color:var(--mut);text-decoration:none;padding:4px 0}
+.dfr-back:hover{color:var(--fg)}
+.dfr-page a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.dfr-page figure.dfr-fig{margin:var(--sp-fig) 0 8px}
+.dfr-page figcaption.dfr-cap{order:1;margin:var(--sp-cap) 0 0;font-size:13.5px}
+.dfr-page figcaption.dfr-cap b{color:var(--fg)}
+.dfr-ba .card{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.dfr-ba .card h4{margin:2px 0 4px}
+.dfr-ba .card p{font-size:13.5px;color:var(--mut);margin:4px 0 0}
+.dfr-ba .dfr-after{border-color:rgba(125,211,168,.35)}
+.dfr-schem{display:block;width:100%;height:auto}
+.dfr-schem .t{font:600 13px Geist,sans-serif;fill:#fafafa}
+.dfr-schem .l{font:500 11.5px Geist,sans-serif;fill:#a1a1aa}
+.dfr-schem .l.f{fill:#d4d4d8}
+.dfr-ref a{color:var(--acc);text-decoration:none}
+.dfr-ref a:hover{text-decoration:underline}
+.dfr-pair{align-items:start}
+.dfr-pair .dfr-fig{margin-top:18px}
+.dfr-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.dfr-foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+@media (max-width:820px){
+ 
+ .dfr-wide>.lb-btn{min-width:880px}
+}

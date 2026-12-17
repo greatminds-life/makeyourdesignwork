@@ -1,0 +1,48 @@
+/* Visual patterns — reusable across case studies.
+   .vp-ba   Before → After   (iteration / progression)
+   .vp-alt  Design alternatives (competing approaches; .is-sel marks the chosen one)
+   .vp-seq  Interaction sequence (numbered stages of one interaction)
+   Horizontal: .vp-h  ·  Vertical: .vp-v  ·  Collapses to vertical under 820px. */
+.vp{margin:40px 0 48px;display:flex;flex-direction:column}
+.vp>figcaption{order:-1;margin:0 0 12px}
+.vp-frame{border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.012);padding:20px;display:grid;column-gap:0;row-gap:0;align-items:start}
+.vp-v .vp-frame{grid-template-columns:1fr}
+.vp-item{display:contents}
+.vp-lab{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;min-width:0}
+.vp-tag{font:500 11px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#a1a1aa;display:flex;align-items:center;gap:8px}
+.vp-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;border:1px solid #3f3f46;color:#e4e4e7;font-size:10.5px;letter-spacing:.04em}
+.vp-desc{font-size:14px;line-height:1.5;color:var(--mut);max-width:62ch}
+.vp-body{min-width:0}
+.vp-body .vf,.vp-body figure{margin:0}
+.vp-body .scr{margin:0}
+.vp-arrow{display:flex;align-items:center;justify-content:center;color:#52525b;align-self:center}
+.vp-arrow svg{width:18px;height:18px}
+.vp-v .vp-arrow{height:44px}
+.vp-v .vp-arrow svg,.vp-rot svg{transform:rotate(90deg)}
+/* side-by-side viewers are narrow: keep only the zoom controls */
+.vp-h .vp-body .vw .hint{display:none}
+/* alternatives: no arrows, selected approach gets a quiet ring + check */
+.vp-alt.vp-h .vp-frame{column-gap:20px}
+.vp-alt.vp-text.vp-h .vp-frame{column-gap:0}
+.vp-item.is-sel .vp-tag{color:#7dd3a8}
+.vp-item.is-sel .vp-tag::before{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.vp-item.is-sel>.vp-body>.scr,.vp-item.is-sel>.vp-body .vw{border-color:rgba(125,211,168,.55)!important;box-shadow:0 0 0 3px rgba(125,211,168,.07)}
+/* text-only alternatives: hairline dividers instead of nested cards */
+.vp-txt{font-size:14px;line-height:1.55;color:var(--mut)}
+.vp-txt h4{font-size:16px;font-weight:600;color:var(--fg);margin:0 0 6px}
+.vp-alt.vp-text .vp-body{padding-right:4px}
+.vp-alt.vp-text .vp-labw,.vp-alt.vp-text .vp-body{border-left:1px solid var(--bd);padding-left:20px}
+.vp-alt.vp-text .vp-first{border-left:0;padding-left:0}
+.vp-alt.vp-text .vp-lab{margin:0;padding-bottom:10px}
+/* wrapped sequences */
+.vp-seq.vp-wrap .vp-frame{row-gap:28px}
+.vp-seq.vp-wrap .vp-lab{margin-bottom:12px}
+@media (max-width:820px){
+ .vp-frame{grid-template-columns:1fr!important;padding:14px}
+ .vp-frame>*,.vp-item>*{grid-column:auto!important;grid-row:auto!important}
+ .vp-h .vp-arrow{height:40px}.vp-h .vp-arrow svg{transform:rotate(90deg)}
+ .vp-alt.vp-h .vp-item+.vp-item>.vp-labw{margin-top:24px}
+ .vp-alt.vp-text .vp-labw,.vp-alt.vp-text .vp-body{border-left:0;padding-left:0}
+ .vp-alt.vp-text .vp-item+.vp-item>.vp-labw{border-top:1px solid var(--bd);padding-top:16px}
+ .vp-seq.vp-wrap .vp-frame{row-gap:0}
+}

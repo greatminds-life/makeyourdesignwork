@@ -1,0 +1,22 @@
+/* Topics-only adaptation of Agentic's chapter hierarchy. The application mockups retain the shared mint tokens. */
+:root{--cs-accent:#7dd3a8;--cs-accent-bg:rgba(125,211,168,.08);--aw-blue:#7dd3a8}
+.topics-page .aw-metastrip.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.topics-section-title{font-size:32px;letter-spacing:-.02em;margin:10px 0 16px;line-height:1.2}
+.topics-page .vw .ctl{right:10px;bottom:10px}
+.topics-page .vw .ctl button:focus-visible{outline:2px solid var(--cs-accent);outline-offset:1px}
+/* Keep wide embedded diagrams readable without clipping the page on small screens. */
+@media(max-width:820px){
+ .topics-page .aw-metastrip.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topics-page .topics-section-title{font-size:28px}
+ .topics-page .vw .hint{display:none}
+ .topics-page .dec{padding:14px}
+ .topics-page .scr:not(.vw .scr){overflow-x:auto}
+ .topics-page .tbl{display:block;overflow-x:auto}
+}
+@media(max-width:520px){
+ .topics-page .aw-metastrip.c4{grid-template-columns:1fr}
+ .page:has(.topics-page){padding:48px 20px 100px}
+ .topics-page .aw-nav{margin-left:-20px;margin-right:-20px;padding:0 20px}
+ .topics-page .vw .ctl{right:5px;bottom:5px;padding:2px;gap:2px}
+ .topics-page .vw .ctl button{font-size:11px;padding:0 4px;min-width:24px;height:24px}
+}
