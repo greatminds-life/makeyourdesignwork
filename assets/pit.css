@@ -26,28 +26,42 @@
 .pit-pair .pit-fig{margin-top:18px}
 .pit-pair .lb-btn img{aspect-ratio:auto}
 
-/* publishing stepper */
-.pit-stepper{margin-top:26px;border:1px solid var(--bd);border-radius:14px;background:var(--card);padding:18px}
-.pit-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pit-step{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--bd2);border-radius:9px;padding:10px 12px;font-size:13.5px;line-height:1.35;color:var(--mut);display:flex;flex-direction:column;gap:4px}
-.pit-step span{font:500 11px GeistMono;color:var(--dim)}
-.pit-step:hover{color:var(--fg)}
-.pit-step[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);color:var(--fg)}
-.pit-step[aria-pressed=true] span{color:var(--acc)}
-.pit-step:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pit-desc{margin:16px 0 12px;font-size:15px;min-height:26px}
-.pit-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
-.pit-ctrl button{all:unset;cursor:pointer;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--bd2);background:var(--card2);color:var(--fg);font:500 13px Geist}
-.pit-ctrl button:disabled{opacity:.4;cursor:default}
-.pit-ctrl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* static illustrations (date grouping, missing values) — light product table language, selectable text */
+.pit-illfig{margin-top:34px}
+.pit-states{display:flex;flex-direction:column;gap:18px}
+.pit-state{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:14px 16px 16px}
+.pit-state-lab{font:500 12px/1.3 GeistMono,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.pit-ill{position:relative;background:#fff;border:1px solid #3f3f46;border-radius:10px;padding:0 0 4px;color:#09090b}
+.pit-t{border-collapse:separate;border-spacing:0;table-layout:fixed;font:400 12.5px/1.3 GeistMono,monospace}
+.pit-t th,.pit-t td{padding:0 12px;height:38px;border-bottom:1px solid #f4f4f5;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#18181b}
+.pit-t th{height:46px;font-weight:500;color:#18181b;line-height:1.25}
+.pit-t th:first-child,.pit-t td.k{text-align:left;color:#3f3f46}
+.pit-t tbody tr:last-child td{border-bottom:0}
+.pit-t .r{text-align:right}
+.pit-t .pit-new{background:#eff6ff;box-shadow:inset 1px 0 #bfdbfe,inset -1px 0 #bfdbfe}
+.pit-sub{display:block;font-size:10.5px;color:#71717a;font-weight:400}
+.pit-caret{margin-left:4px;color:#71717a}
+.pit-cnt{display:inline-block;min-width:18px;text-align:center;padding:0 5px;border-radius:4px;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:600}
+.pit-cnt.on{box-shadow:0 0 0 2px #fca5a5}
+.pit-empty{display:block;height:26px;margin:0 -4px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #f87171;background:#fef2f2}
+.pit-arrow{display:block;margin-top:0}
+.pit-pop{position:absolute;z-index:2;width:170px;background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:4px;box-shadow:0 10px 24px rgba(0,0,0,.14);font:400 12.5px/1.3 Geist,sans-serif;color:#18181b}
+.pit-pop>div{padding:6px 8px 6px 26px;border-radius:5px;position:relative}
+.pit-pop>.pit-pop-h{padding-left:8px;font:500 11px GeistMono,monospace;color:#71717a;letter-spacing:.04em}
+.pit-pop>.on{background:#f4f4f5;font-weight:500}
+.pit-chk{position:absolute;left:8px;top:6px;font-size:12px}
+
+/* single retained Update summary visual: compact inline; centred when enlarged */
+.pit-single .lb-btn{max-width:600px}
+.pit-page ~ .lb-dialog:has(img[src$="03_update-summary.png"]){margin:auto}
+.pit-page ~ .lb-dialog .lb-scroll:not(.actual) img[src$="03_update-summary.png"]{width:auto;max-width:100%;max-height:84vh;margin:0 auto}
 
 .pit-foot{margin-top:96px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 
 @media (max-width:820px){
+ .pit-state{padding:12px}
  
  .pit-release,.pit-legend{grid-template-columns:1fr}
- .pit-steps{grid-template-columns:1fr 1fr}
  .pit-wide .pit-shot,.pit-wide>.lb-btn{min-width:900px}
- .pit-stepper{padding:14px}
 }
 @media (prefers-reduced-motion:reduce){.pit-page *{transition:none!important}}

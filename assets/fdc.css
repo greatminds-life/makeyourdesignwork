@@ -29,38 +29,23 @@
 .fdc-legend ol{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
 .fdc-legend li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#d4d4d8}
 
-/* capture demos */
-.fdc-key{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0 0;font-size:12.5px;color:var(--mut)}
-.fdc-key span{display:flex;align-items:center;gap:7px}
-.fdc-key .k{width:14px;height:14px;border-radius:3px;display:inline-block}
-.fdc-key .k.t{border:2px solid var(--acc);background:var(--accbg)}.fdc-key .k.s{background:#bfdbfe;border:1px solid #60a5fa}.fdc-key .k.a{background:var(--acc)}
-.fdc-demos .card{padding:20px 22px;display:flex;flex-direction:column}
-.fdc-steps{margin:10px 0 0 18px;font-size:14px;line-height:1.55;color:#d4d4d8}
-.fdc-steps li{padding:2px 0}
-.fdc-steps li.sys{color:var(--mut);font-style:italic;list-style-type:"↳  "}
-.fdc-demo{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:1px solid var(--bd2);border-radius:10px;overflow:hidden;min-height:150px}
-.fdc-data,.fdc-doc{padding:14px 12px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.fdc-data{background:#0c0c0e}
-.fdc-doc{background:#e4e4e7;color:#18181b}
-.fdc-doc i{display:block;height:4px;width:100%;background:#a1a1aa;border-radius:1px}
-.fdc-lab{font:600 10px GeistMono;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.fdc-doc .fdc-lab{color:#52525b}
-.fdc-field{font-size:12.5px;color:var(--mut)}
-.fdc-demo button{font:500 12.5px Geist;border-radius:6px;padding:6px 10px;cursor:pointer;min-width:88px;text-align:center}
-.fdc-target{border:1px dashed var(--bd2);background:transparent;color:var(--mut)}
-.fdc-target.on{border:2px solid var(--acc);background:var(--accbg);color:var(--fg)}
-.fdc-target.auto{background:var(--acc);color:#052e1c;border-color:var(--acc)}
-.fdc-source{border:1px solid #71717a;background:transparent;color:#18181b;font-family:GeistMono!important}
-.fdc-source.on{background:#bfdbfe;border-color:#60a5fa;color:#1e3a8a}
-.fdc-demo button:disabled{cursor:default;opacity:.55}
-.fdc-demo button.on:disabled{opacity:1}
-.fdc-status{min-height:42px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--acc)}
-.fdc-reset{align-self:flex-start;height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--bd2);background:var(--card2);color:var(--mut);font:500 12.5px Geist;cursor:pointer}
-
-/* contextual menus */
-.fdc-menus h3{margin-top:0}
-.fdc-menus p{font-size:15px}
-.fdc-crop .fdc-zoom{background:#09090b}
+/* design response 03: static before / after comparison */
+.fdc-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0}
+.fdc-cmp-card{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:16px;padding:20px 22px}
+.fdc-cmp-card h3{margin:0;font-size:16px;font-weight:600}
+.fdc-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5;color:var(--mut)}
+.fdc-steps li{display:flex;gap:10px;align-items:flex-start}
+.fdc-steps li b{display:block;color:var(--fg);font-weight:600}
+.fdc-num{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 11px GeistMono;margin-top:1px}
+.fdc-num.before{background:#3f3f46;border:1px solid var(--mut);color:var(--fg)}
+.fdc-num.after{background:var(--acc);color:#052e1c}
+.fdc-steps li.sys{display:block;margin-left:30px;padding:8px 12px;border:1px dashed rgba(125,211,168,.55);border-radius:8px;color:var(--fg)}
+.fdc-sys-k{display:block;font:500 10.5px GeistMono;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.fdc-ill-wrap{border:1px solid var(--bd);border-radius:10px;background:#09090b;padding:10px;overflow-x:auto}
+.fdc-ill{display:block;width:100%;height:auto}
+.fdc-sum{margin:0;font-size:14px;font-weight:500;color:var(--fg)}
+.fdc-cmp-card.after .fdc-sum{color:var(--acc)}
+.fdc-page p.fdc-cmp-cap{margin-top:12px;font-size:13.5px}
 
 .fdc-foot{margin-top:96px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 
@@ -69,6 +54,7 @@
  .fdc-annot{grid-template-columns:1fr}
  .fdc-pin{width:20px;height:20px;font-size:10.5px}
  .fdc-panel{padding:14px}
+ .fdc-cmp{grid-template-columns:1fr}
+ .fdc-ill{min-width:540px}
 }
-@media (max-width:380px){.fdc-demo{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fdc-page *{transition:none!important}}

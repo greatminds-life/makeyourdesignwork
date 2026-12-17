@@ -5,6 +5,7 @@
 .edm-back:hover{color:var(--fg)}
 .edm-page a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 .edm-page .aw-metastrip .v{font-size:16px;font-weight:500}
+.edm-page .aw-metastrip.edm-highlights .v{margin-top:0}
 .edm-page figure.edm-fig{margin:var(--sp-fig) 0 8px}
 .edm-page figcaption.edm-cap{order:1;margin:var(--sp-cap) 0 0;font-size:13.5px}
 .edm-page .stages{margin:20px 0 24px}
