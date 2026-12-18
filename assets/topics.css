@@ -1,6 +1,5 @@
 /* Topics-only adaptation of Agentic's chapter hierarchy. The application mockups retain the shared mint tokens. */
 :root{--cs-accent:#7dd3a8;--cs-accent-bg:rgba(125,211,168,.08);--aw-blue:#7dd3a8}
-.topics-page .aw-metastrip.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .topics-section-title{font-size:32px;letter-spacing:-.02em;margin:10px 0 16px;line-height:1.2}
 .topics-page .vw .ctl{right:10px;bottom:10px}
 .topics-page .vw .ctl button:focus-visible{outline:2px solid var(--cs-accent);outline-offset:1px}
