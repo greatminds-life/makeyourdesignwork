@@ -58,3 +58,7 @@
  .fdc-ill{min-width:540px}
 }
 @media (prefers-reduced-motion:reduce){.fdc-page *{transition:none!important}}
+
+/* Hero metrics: four in one row on this page */
+.aw-stats.fdc-stats4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:820px){.aw-stats.fdc-stats4{grid-template-columns:1fr}}
