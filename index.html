@@ -122,4 +122,96 @@ document.querySelectorAll('.vw').forEach(function(v){
  home();window.addEventListener('resize',function(){v.classList.contains('fs')?full():home()});
 });
 document.addEventListener('keydown',function(e){if(e.key=='Escape'){var f=document.querySelector('.vw.fs');if(f)f._exitFs();}});
+</script><script data-access="public">
+/* Google Analytics 4 for the portfolio.
+   build-protected.sh adds this script to Home and About, and puts it inside each password-protected page BEFORE
+   that page is encrypted, so there it cannot run until the visitor has entered the password.
+   ../site and the presentation never contain it.
+
+   Exclude your own browser:  open https://makeyourdesignwork.com/?analytics=off   (undo with ?analytics=on) */
+(function () {
+  var MEASUREMENT_ID = 'G-ZJTNXBMVBS';   // GA4 > Admin > Data streams > your stream
+  var LIVE_HOSTS = ['makeyourdesignwork.com', 'www.makeyourdesignwork.com'];
+  var OFF_KEY = 'portfolio_analytics_off';
+  var isProtected = document.currentScript.dataset.access === 'protected';   // set by build-protected.sh
+
+  // --- Who and what to skip ---------------------------------------------------------------
+  var choice = new URLSearchParams(location.search).get('analytics'), off = choice === 'off';
+  try {
+    if (choice === 'off') localStorage.setItem(OFF_KEY, '1');
+    if (choice === 'on') localStorage.removeItem(OFF_KEY);
+    off = off || localStorage.getItem(OFF_KEY) === '1';
+  } catch (e) {}
+  if (off) return;                                             // your own visits
+  if (LIVE_HOSTS.indexOf(location.hostname) < 0) return;       // local files, localhost, previews
+  if (window.self !== window.top) return;                      // embedded in another page, such as slides
+  if (/X{10}/.test(MEASUREMENT_ID)) return;                   // not configured yet
+  if (window.portfolioAnalytics) return;                       // never start twice
+  window.portfolioAnalytics = true;
+
+  // --- Page view and engagement time (GA4 measures both once it is configured) --------------
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', MEASUREMENT_ID, {
+    // Address only: no query string or #fragment, which could carry a StatiCrypt password hash.
+    page_location: location.origin + location.pathname.replace(/\/index\.html$/, '/'),
+    page_referrer: document.referrer.split(/[?#]/)[0],
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+  document.head.appendChild(tag);
+
+  // --- Visit after the password: once per browser tab session --------------------------------
+  if (isProtected) {
+    var counted = false;
+    try { counted = sessionStorage.getItem('portfolio_visit_counted'); sessionStorage.setItem('portfolio_visit_counted', '1'); } catch (e) {}
+    if (!counted) gtag('event', 'authenticated_visit');
+  }
+
+  // --- Home and About: which link was chosen ------------------------------------------------
+  if (!isProtected) document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    var label = link.querySelector('h3') || link;              // project cards use their title
+    gtag('event', 'link_select', { link_name: label.textContent.replace(/[←→]/g, '').trim().slice(0, 100) });
+  }, true);
+
+  // --- Scroll depth: each mark once per page view -------------------------------------------
+  var marks = [25, 50, 75, 90];
+  function onScroll() {
+    var seen = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+    while (marks.length && seen >= marks[0]) gtag('event', 'scroll_depth', { percent_scrolled: marks.shift() });
+    if (!marks.length) window.removeEventListener('scroll', onScroll);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // --- Prototype launch: first interaction with each prototype, once per page view ----------
+  // Prototypes are the figures labelled "Interactive prototype", plus .tk (Türkiye) and .tb (Building a Topic).
+  var launched = [];
+  function prototypeOf(el) {
+    var p = el.closest('.tk, .tb');
+    if (p) return p;
+    var view = el.closest('.vw'), fig = view && view.closest('figure');
+    return fig && fig.querySelector('.ix-label') ? fig : null;
+  }
+  function nameOf(p) {
+    var title = p.querySelector('.fig-title');
+    if (!title) document.querySelectorAll('h2, h3').forEach(function (h) {   // nearest heading above it
+      if (h.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) title = h;
+    });
+    return title ? title.textContent.trim().slice(0, 100) : 'Untitled prototype';
+  }
+  function onUse(e) {
+    var p = e.target.closest && prototypeOf(e.target);
+    if (!p || launched.indexOf(p) >= 0) return;
+    launched.push(p);
+    gtag('event', 'prototype_launch', { prototype_name: nameOf(p) });
+  }
+  document.addEventListener('click', onUse, true);
+  document.addEventListener('change', onUse, true);
+})();
 </script></body></html>
