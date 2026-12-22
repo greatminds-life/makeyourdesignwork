@@ -1,0 +1,53 @@
+/* Diagrams shared by the website and the presentation (_gen/shared_diagrams.py). Self-contained: literal colors, no page tokens. */
+.sd,.sd *{box-sizing:border-box}
+.sd{display:block;margin:28px 0 34px;container-type:inline-size;color:#fafafa;font-family:Geist,system-ui,sans-serif}
+.sd ol,.sd ul{list-style:none;margin:0;padding:0}.sd p,.sd pre{margin:0;max-width:none}
+.sd .k{font:500 10.5px/1.4 GeistMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8b8b94}
+/* two Claude Skills */
+.sd-syn .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.sd-syn .flow li{position:relative;border:1px solid #3f3f46;border-radius:10px;background:#111113;padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;min-height:118px}
+.sd-syn .flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:8px;height:8px;border:solid #a1a1aa;border-width:1.6px 1.6px 0 0;transform:translateY(-50%) rotate(45deg)}
+.sd-syn .flow b{font-size:14.5px;font-weight:600;line-height:1.32}.sd-syn .flow .d{font-size:12.5px;line-height:1.4;color:#a1a1aa}
+.sd-syn .skill{border-color:#4a78b0!important}.sd-syn .skill .k{color:#93c5fd}
+.sd-syn .human{border-color:#5fa584!important;background:#0e1311!important}.sd-syn .human .k{color:#7dd3a8}
+.sd-syn .drops{position:relative;height:26px}
+.sd-syn .drops i{position:absolute;left:calc(30% - 5.2px);top:0;height:20px;border-left:1.6px solid #4a78b0}.sd-syn .drops i:last-child{left:calc(70% + 5.2px)}
+.sd-syn .drops i::after{content:"";position:absolute;left:-5.8px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top:7px solid #76adf3}
+.sd-syn .outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.sd-syn .out{border:1px solid #4a78b0;border-radius:12px;background:#0c0c0e;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.sd-syn header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:9px 14px;border-bottom:1px solid #27272a;font-size:13px}
+.sd-syn header b{font-weight:600;color:#fafafa}.sd-syn header span{font:500 11px GeistMono,monospace;color:#8b8b94;white-space:nowrap}
+.sd-syn pre{padding:12px 14px 13px;font:11.6px/1.52 GeistMono,monospace;color:#d4d4d8;white-space:pre-wrap;overflow-wrap:anywhere}
+.sd-syn pre .c{color:#8b8b94}.sd-syn pre .h{color:#93c5fd}
+.sd-syn .stagebox{flex:1;display:flex;align-items:center;padding:20px 22px}
+.sd-syn .tcard{width:100%;border:1px solid #3f3f46;border-top:3px solid #60a5fa;border-radius:12px;background:#111113;padding:18px 20px 20px}
+.tcard .id{display:flex;gap:9px;align-items:center}.tcard .pill{font:700 13px GeistMono,monospace;color:#09090b;background:#60a5fa;border-radius:6px;padding:3px 9px}.tcard .pp{font:12px GeistMono,monospace;color:#8b8b94}
+.tcard .t{font-size:17px;font-weight:600;line-height:1.38;margin-top:11px}.tcard .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tcard .tool{font-size:12.5px;border-radius:5px;padding:3px 9px;background:#1e3a8a;color:#bfdbfe}.tcard .tool.g{background:#14532d;color:#bbf7d0}
+.tcard .f,.tcard .o{font-size:14px;line-height:1.45;margin-top:11px;color:#f87171}.tcard .o{margin-top:7px;color:#4ade80}.tcard .f b,.tcard .o b{font-weight:600}
+/* task allocation */
+.sd-al ul{display:grid;gap:14px}.sd-al .qs{grid-template-columns:repeat(4,minmax(0,1fr))}.sd-al .rs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sd-al li{border:1px solid #27272a;border-radius:12px;background:#111113;padding:16px 17px 18px;display:flex;flex-direction:column;margin:0}
+.sd-al svg{flex:none}
+.sd-al .lab{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;line-height:1.3}.sd-al .lab svg{width:22px;height:22px}
+.sd-al .qs p{margin-top:10px;font-size:15px;line-height:1.42;color:#fafafa}
+.sd-al .k-cap{color:#76adf3}.sd-al .k-dec{color:#c4b5fd}.sd-al .k-imp{color:#f5b25b}.sd-al .k-rev{color:#2dd4bf}
+.sd-al .dn{display:flex;justify-content:center;color:#a1a1aa;margin:12px 0}.sd-al .dn svg{width:24px;height:24px}
+.sd-al .rs b{font-size:17px;font-weight:600;line-height:1.3}.sd-al .rs p{margin:7px 0 15px;font-size:14px;line-height:1.48;color:#d4d4d8}
+.sd-al .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.sd-al .chp{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;border-radius:999px;padding:4px 11px 4px 8px;font-size:12.5px;font-weight:500;line-height:1.2}.sd-al .chp svg{width:15px;height:15px}
+/* concepts can combine */
+.sd-co .sd-in{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,2.334fr) 34px minmax(0,1fr);column-gap:10px;align-items:start}
+.sd-co .shot{position:relative;border:1px solid #3f3f46;border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:.857}.sd-co .e2 .shot{aspect-ratio:2}
+.sd-co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.sd-co .pin{position:absolute;right:9px;top:9px;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#76adf3;color:#071426;font:700 12px GeistMono,monospace;box-shadow:0 0 0 3px rgba(9,9,11,.85)}
+.sd-co .ar{color:#76adf3;aspect-ratio:auto;align-self:start;display:flex;align-items:center;height:calc((100cqw - 108px)/4.334/.857)}.sd-co .ar svg{width:34px;height:29px}
+.sd-co .cap{display:flex;flex-direction:column;gap:3px;margin-top:11px}.sd-co .cap b{font-size:16px;font-weight:600;line-height:1.35}
+.sd-co .cap .d{font-size:13px;line-height:1.5;color:#a1a1aa;margin-top:3px}
+@container (max-width:760px){
+ .sd-syn .flow,.sd-syn .outs,.sd-al .qs,.sd-al .rs,.sd-co .sd-in{grid-template-columns:minmax(0,1fr)}
+ .sd-syn .flow li{min-height:0}.sd-syn .flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}
+ .sd-syn .drops{display:none}.sd-syn .outs{margin-top:26px}
+ .sd-co .ar{height:44px;justify-content:center}.sd-co .ar svg{transform:rotate(90deg)}
+}
+@container (min-width:520px) and (max-width:760px){.sd-al .qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
