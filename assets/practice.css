@@ -9,7 +9,15 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* hero + overview (overview component and styles shared with the homepage: home.css .hm-proc) */
 .pr-hero .hm-proc{margin-top:36px}
-.pr-page .hm-ps-link a:focus-visible{outline:none}
+/* overview: three practice areas (heading, message, linked practices), rows aligned by the .hm-ps subgrid */
+.pr-areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-areas .hm-ps{padding:18px 20px}
+.pr-areas h3{font-size:18px;margin:0 0 6px}
+.pr-areas .hm-ps>p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--mut)}
+.pr-area-l{list-style:none;border-top:1px solid var(--bd);padding-top:10px}
+.pr-area-l a{display:block;padding:5px 0;font-size:15px;line-height:1.45;font-weight:500;color:var(--fg);text-decoration:none}
+.pr-area-l a:hover{color:var(--acc)}
+@media (max-width:820px){.pr-areas{grid-template-columns:minmax(0,1fr)}}
 /* chapter navigation: stays at the top of the screen while reading (same behavior as the case study chapter navigation) */
 .pr-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;margin:28px -32px 0;padding:10px 32px;overflow-x:auto;scrollbar-width:none;
  background:rgba(9,9,11,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
